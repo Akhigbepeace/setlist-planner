@@ -6,11 +6,11 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
     <div className="relative isolate min-h-screen overflow-hidden bg-background text-foreground">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-48 -top-60 h-[34rem] w-[34rem] rounded-full bg-primary/10 blur-[120px]"
+        className="pointer-events-none absolute -left-48 -top-60 h-136 w-136 rounded-full bg-primary/10 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-64 -right-36 h-[34rem] w-[34rem] rounded-full bg-secondary/10 blur-[120px]"
+        className="pointer-events-none absolute -bottom-64 -right-36 h-136 w-136 rounded-full bg-secondary/10 blur-[120px]"
       />
 
       <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col px-5 py-7 sm:px-8 sm:py-9">

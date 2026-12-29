@@ -1,6 +1,7 @@
 "use client";
 
-import { SubmitEvent, useState, } from "react";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
 
 type LoginProps = {
   onSwitch: () => void;
@@ -10,14 +11,12 @@ const fieldClassName =
   "mt-2 block w-full rounded-lg border border-foreground/10 bg-background px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-foreground/25 focus:border-primary/70 focus:ring-2 focus:ring-primary/15";
 
 export default function Login({ onSwitch }: LoginProps) {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const [message, setMessage] = useState("");
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage(
-      "Sign-in isn't connected yet. Your details have not been sent.",
-    );
+    router.push("/dashboard");
   }
 
   return (
@@ -88,8 +87,8 @@ export default function Login({ onSwitch }: LoginProps) {
           Sign in
         </button>
 
-        <p aria-live="polite" className="min-h-5 text-sm text-secondary">
-          {message}
+        <p className="rounded-lg border border-secondary/20 bg-secondary/5 px-3 py-2 text-xs leading-5 text-foreground/55">
+          Demo preview — your details are not sent or stored.
         </p>
       </form>
 
