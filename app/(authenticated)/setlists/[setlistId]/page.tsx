@@ -4,27 +4,18 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { useParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import {
-  formatDuration,
-  formatShowDate,
-  useDemoData,
-} from "../../demo-data";
+import { formatDuration, formatShowDate, useDemoData } from "../../demo-data";
 
 function SetlistDetailContent() {
   const { setlistId } = useParams<{ setlistId: string }>();
-  const {
-    songs,
-    setlists,
-    addSongToSetlist,
-    removeSongFromSetlist,
-    moveSong,
-  } = useDemoData();
+  const { songs, setlists, addSongToSetlist, removeSongFromSetlist, moveSong } =
+    useDemoData();
   const [selectedSongId, setSelectedSongId] = useState("");
   const setlist = setlists.find((item) => item.id === setlistId);
 
   if (!setlist) {
     return (
-      <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-8 text-center">
+      <div className="rounded-2xl border border-foreground/10 bg-foreground/3 p-8 text-center">
         <h1 className="text-xl font-semibold">Setlist not found</h1>
         <p className="mt-2 text-sm text-foreground/55">
           This demo setlist may have been cleared.
@@ -100,7 +91,7 @@ function SetlistDetailContent() {
       </div>
 
       <section className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
-        <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.03]">
+        <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/3">
           <div className="flex items-center justify-between border-b border-foreground/10 px-5 py-4 sm:px-6">
             <div>
               <h2 className="font-semibold">Set order</h2>
@@ -171,7 +162,9 @@ function SetlistDetailContent() {
             </ol>
           ) : (
             <div className="px-5 py-10 text-center">
-              <p className="font-medium">Your setlist is waiting for its first song</p>
+              <p className="font-medium">
+                Your setlist is waiting for its first song
+              </p>
               <p className="mt-2 text-sm text-foreground/50">
                 Add a song from your library using the panel alongside.
               </p>
@@ -180,7 +173,7 @@ function SetlistDetailContent() {
         </div>
 
         <aside className="space-y-5">
-          <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5">
+          <div className="rounded-2xl border border-foreground/10 bg-foreground/3 p-5">
             <h2 className="font-semibold">Add from your library</h2>
             <p className="mt-1 text-sm leading-6 text-foreground/50">
               Pick a song, then move it into the right spot.
@@ -195,7 +188,9 @@ function SetlistDetailContent() {
                   disabled={availableSongs.length === 0}
                 >
                   <option value="">
-                    {availableSongs.length ? "Select a song" : "All songs added"}
+                    {availableSongs.length
+                      ? "Select a song"
+                      : "All songs added"}
                   </option>
                   {availableSongs.map((song) => (
                     <option key={song.id} value={song.id}>
@@ -220,12 +215,13 @@ function SetlistDetailContent() {
             </Link>
           </div>
 
-          <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5">
+          <div className="rounded-2xl border border-foreground/10 bg-foreground/3 p-5">
             <p className="text-xs font-semibold tracking-[0.16em] text-foreground/40">
               SHOW NOTES
             </p>
             <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-foreground/65">
-              {setlist.notes || "No notes yet. Add a reminder when editing your setlist details."}
+              {setlist.notes ||
+                "No notes yet. Add a reminder when editing your setlist details."}
             </p>
           </div>
         </aside>

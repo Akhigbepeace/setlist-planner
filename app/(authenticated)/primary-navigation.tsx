@@ -35,7 +35,7 @@ export default function PrimaryNavigation() {
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="none"
-                  className="size-[18px] shrink-0"
+                  className="size-4.5 shrink-0"
                 >
                   {icon === "dashboard" ? (
                     <>
