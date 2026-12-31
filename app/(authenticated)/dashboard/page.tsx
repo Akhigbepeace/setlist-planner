@@ -41,17 +41,17 @@ export default function DashboardPage() {
         aria-label="Workspace overview"
         className="grid gap-4 sm:grid-cols-3"
       >
-        <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5">
+        <div className="rounded-2xl border border-foreground/10 bg-foreground/3 p-5">
           <p className="text-sm text-foreground/50">Planned shows</p>
           <p className="mt-3 text-3xl font-semibold">{upcomingSetlists.length}</p>
           <p className="mt-1 text-xs text-foreground/40">On your calendar</p>
         </div>
-        <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5">
+        <div className="rounded-2xl border border-foreground/10 bg-foreground/3 p-5">
           <p className="text-sm text-foreground/50">Ready to play</p>
           <p className="mt-3 text-3xl font-semibold">{readyCount}</p>
           <p className="mt-1 text-xs text-foreground/40">Setlists marked ready</p>
         </div>
-        <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5">
+        <div className="rounded-2xl border border-foreground/10 bg-foreground/3 p-5">
           <p className="text-sm text-foreground/50">Song library</p>
           <p className="mt-3 text-3xl font-semibold">{songs.length}</p>
           <p className="mt-1 text-xs text-foreground/40">Songs at your fingertips</p>
@@ -59,7 +59,7 @@ export default function DashboardPage() {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.03]">
+        <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/3">
           <div className="flex items-center justify-between border-b border-foreground/10 px-5 py-4 sm:px-6">
             <div>
               <p className="text-xs font-semibold tracking-[0.16em] text-primary">
@@ -110,7 +110,7 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5 sm:p-6">
+        <div className="rounded-2xl border border-foreground/10 bg-foreground/3 p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold tracking-[0.16em] text-secondary">

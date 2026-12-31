@@ -6,11 +6,11 @@ export default function Home() {
     <main className="relative isolate flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-36 -top-48 size-[34rem] rounded-full bg-primary/10 blur-[120px]"
+        className="pointer-events-none absolute -right-36 -top-48 size-136 rounded-full bg-primary/10 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-64 -left-40 size-[34rem] rounded-full bg-secondary/10 blur-[120px]"
+        className="pointer-events-none absolute -bottom-64 -left-40 size-136 rounded-full bg-secondary/10 blur-[120px]"
       />
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 py-7 sm:px-8 sm:py-9">
         <header className="flex items-center justify-between">
@@ -64,9 +64,9 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-lg">
             <div
               aria-hidden="true"
-              className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 blur-xl"
+              className="absolute -inset-4 rounded-4xl bg-linear-to-br from-primary/10 via-transparent to-secondary/10 blur-xl"
             />
-            <div className="relative rounded-3xl border border-foreground/10 bg-foreground/[0.03] p-5 shadow-2xl shadow-background/30 sm:p-7">
+            <div className="relative rounded-3xl border border-foreground/10 bg-foreground/3 p-5 shadow-2xl shadow-background/30 sm:p-7">
               <div className="flex items-start justify-between gap-4 border-b border-foreground/10 pb-5">
                 <div>
                   <p className="text-xs font-semibold tracking-[0.18em] text-secondary">
@@ -89,10 +89,7 @@ export default function Home() {
                   ["02", "Midnight Avenue", "The Velvet Lights", "Am"],
                   ["03", "Golden Hour", "The Paper Moons", "D"],
                 ].map(([number, title, artist, key]) => (
-                  <li
-                    key={number}
-                    className="flex items-center gap-3 py-4"
-                  >
+                  <li key={number} className="flex items-center gap-3 py-4">
                     <span className="w-6 font-mono text-xs text-foreground/35">
                       {number}
                     </span>
@@ -118,7 +115,9 @@ export default function Home() {
             </div>
             <div className="absolute -bottom-5 -left-4 hidden rounded-xl border border-foreground/10 bg-background px-4 py-3 shadow-xl sm:block">
               <p className="text-xs text-foreground/45">In your library</p>
-              <p className="mt-1 text-sm font-semibold">24 songs ready to play</p>
+              <p className="mt-1 text-sm font-semibold">
+                24 songs ready to play
+              </p>
             </div>
           </div>
         </section>

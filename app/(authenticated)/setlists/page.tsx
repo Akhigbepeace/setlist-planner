@@ -41,7 +41,9 @@ export default function SetlistsPage() {
           href="/setlists/new"
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-background transition hover:bg-primary/85"
         >
-          <span aria-hidden="true" className="text-lg leading-none">+</span>
+          <span aria-hidden="true" className="text-lg leading-none">
+            +
+          </span>
           New setlist
         </Link>
       </section>
@@ -74,10 +76,13 @@ export default function SetlistsPage() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by name or venue"
-              className="w-full rounded-xl border border-foreground/10 bg-foreground/[0.03] py-3 pl-10 pr-4 text-sm outline-none transition placeholder:text-foreground/35 focus:border-primary/50"
+              className="w-full rounded-xl border border-foreground/10 bg-foreground/3 py-3 pl-10 pr-4 text-sm outline-none transition placeholder:text-foreground/35 focus:border-primary/50"
             />
           </label>
-          <div className="flex items-center gap-2" aria-label="Filter by status">
+          <div
+            className="flex items-center gap-2"
+            aria-label="Filter by status"
+          >
             {(["All", "Draft", "Ready"] as const).map((value) => (
               <button
                 key={value}
@@ -102,7 +107,7 @@ export default function SetlistsPage() {
               <Link
                 key={setlist.id}
                 href={`/setlists/${setlist.id}`}
-                className="group rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5 transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-foreground/[0.05] sm:p-6"
+                className="group rounded-2xl border border-foreground/10 bg-foreground/3 p-5 transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-foreground/5 sm:p-6"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -134,13 +139,15 @@ export default function SetlistsPage() {
                     {setlist.songIds.length}{" "}
                     {setlist.songIds.length === 1 ? "song" : "songs"}
                   </span>
-                  <span className="font-medium text-primary">Open setlist →</span>
+                  <span className="font-medium text-primary">
+                    Open setlist →
+                  </span>
                 </div>
               </Link>
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-foreground/15 bg-foreground/[0.02] px-5 py-14 text-center">
+          <div className="rounded-2xl border border-dashed border-foreground/15 bg-foreground/2 px-5 py-14 text-center">
             <p className="text-lg font-semibold">
               {setlists.length
                 ? "No setlists match that search"
